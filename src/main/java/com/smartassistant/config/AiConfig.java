@@ -1,20 +1,20 @@
 package com.smartassistant.config;
 
+import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.ai.openai.OpenAiChatClient;
 
 @Configuration
 public class AiConfig {
 
-    private final OpenAiChatClient chatClient;
+    private final ChatClient.Builder chatClientBuilder;
 
-    public AiConfig(OpenAiChatClient chatClient) {
-        this.chatClient = chatClient;
+    public AiConfig(ChatClient.Builder chatClientBuilder) {
+        this.chatClientBuilder = chatClientBuilder;
     }
 
     @Bean
-    public OpenAiChatClient openAiChatClient() {
-        return chatClient;
+    public ChatClient chatClient() {
+        return chatClientBuilder.build();
     }
 }
